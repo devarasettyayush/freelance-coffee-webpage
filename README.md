@@ -13,6 +13,7 @@ A responsive, front-end coffee shop landing page built with HTML, CSS and vanill
 - Customer review slider
 - Newsletter-style signup section
 - Responsive navigation and page layout
+- Keyboard-focus indicators and accessible labels for icon-only navigation and slider controls
 - Scroll-based reveal animations
 
 ## Tech stack
