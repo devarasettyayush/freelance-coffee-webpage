@@ -1,4 +1,4 @@
-+<!DOCTYPE html>
+<!DOCTYPE html>
 <!-- Coding by CodingLab | www.codinglabweb.com  -->
 <html lang="en">
 <head>
@@ -29,7 +29,7 @@
                         <span class="logo-text">Coffee.</span>
                     </a>
 
-                    <div class="menu-content">
+                    <div class="menu-content" id="site-navigation">
                             <ul class="menu-list flex">
                                     <li><a href="#home" class="nav-link active-navlink">home</a></li>
                                     <li><a href="#about" class="nav-link">about</a></li>
@@ -38,19 +38,19 @@
                             </ul>
 
                             <div class="media-icons flex">
-                                    <a href="https://www.facebook.com"><i class='bx bxl-facebook'></i></a>
-                                    <a href="https://twitter.com/i/flow/login"><i class='bx bxl-twitter' ></i></a>
-                                    <a href="https://www.instagram.com/accounts/login"><i class='bx bxl-instagram-alt' ></i></a>
-                                    <a href="https://github.com/login"><i class='bx bxl-github'></i></a>
-                                    <a href="https://www.youtube.com/login"><i class='bx bxl-youtube'></i></a>
+                                    <a href="https://www.facebook.com" aria-label="Facebook"><i class='bx bxl-facebook' aria-hidden="true"></i></a>
+                                    <a href="https://twitter.com/i/flow/login" aria-label="Twitter"><i class='bx bxl-twitter' aria-hidden="true"></i></a>
+                                    <a href="https://www.instagram.com/accounts/login" aria-label="Instagram"><i class='bx bxl-instagram-alt' aria-hidden="true"></i></a>
+                                    <a href="https://github.com/login" aria-label="GitHub"><i class='bx bxl-github' aria-hidden="true"></i></a>
+                                    <a href="https://www.youtube.com/login" aria-label="YouTube"><i class='bx bxl-youtube' aria-hidden="true"></i></a>
                             </div>
 
-                            <i class='bx bx-x navClose-btn'></i>
+                            <button type="button" class="navClose-btn" aria-label="Close navigation"><i class='bx bx-x' aria-hidden="true"></i></button>
                         </div>
                         
                         <!-- Add verified café contact details here before publishing. -->
 
-                        <i class='bx bx-menu navOpen-btn'></i>
+                        <button type="button" class="navOpen-btn" aria-label="Open navigation" aria-controls="site-navigation"><i class='bx bx-menu' aria-hidden="true"></i></button>
                 </nav>
         
     </header>
@@ -102,8 +102,8 @@
                                         </div>
                                 </div>
 
-                                <div class="swiper-button-next swiper-navBtn"></div>
-                                <div class="swiper-button-prev swiper-navBtn"></div>
+                                <div class="swiper-button-next swiper-navBtn" role="button" aria-label="Next slide" tabindex="0"></div>
+                                <div class="swiper-button-prev swiper-navBtn" role="button" aria-label="Previous slide" tabindex="0"></div>
                                 <div class="swiper-pagination"></div>
                         </div>
                 </div>
@@ -385,7 +385,7 @@
         </footer>
 
 <!-- Scroll Up -->
-        <a href="#home" class="scrollUp-btn flex">
+        <a href="#home" class="scrollUp-btn flex" aria-label="Back to top">
                 <i class='bx bx-up-arrow-alt scrollUp-icon'></i>
         </a>
 
