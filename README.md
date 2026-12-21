@@ -14,6 +14,8 @@ A responsive, front-end coffee shop landing page built with HTML, CSS and vanill
 - Newsletter-style signup section
 - Responsive navigation and page layout
 - Keyboard-focus indicators and accessible labels for icon-only navigation and slider controls
+- Menu calls-to-action link to the menu section
+- Inactive footer placeholder items are presented as text rather than broken links
 - Scroll-based reveal animations
 
 ## Tech stack
@@ -58,7 +60,7 @@ freelance coffe webpage/
 
 This is a front-end demonstration. The newsletter signup, ordering and payment actions are not connected to a backend.
 
-The menu prices, opening hours, customer testimonial and café address are illustrative placeholders, not verified business information. Replace them with accurate details before presenting the site as a real café website. No personal phone number is included in the demo.
+The menu prices, opening hours, customer testimonial and café address are illustrative placeholders, not verified business information. Social links are generic platform destinations, not verified café accounts. Replace them with accurate details before presenting the site as a real café website. No personal phone number is included in the demo.
 
 ## Author
 
