@@ -1,90 +1,91 @@
-// Swiper js
-var swiper = new Swiper(".mySwiper", {
-  slidesPerView: 1,
-  // grabCursor: true,
-  loop: true,
-  pagination: {
-    el: ".swiper-pagination",
-    clickable: true,
-  },
-  navigation: {
-    nextEl: ".swiper-button-next",
-    prevEl: ".swiper-button-prev",
-  },
+// Initialize each slider independently so the home and review sections
+// do not share navigation or pagination controls.
+document.querySelectorAll(".mySwiper").forEach((slider) => {
+  new Swiper(slider, {
+    slidesPerView: 1,
+    loop: true,
+    pagination: {
+      el: slider.querySelector(".swiper-pagination"),
+      clickable: true,
+    },
+    navigation: {
+      nextEl: slider.querySelector(".swiper-button-next"),
+      prevEl: slider.querySelector(".swiper-button-prev"),
+    },
+  });
 });
 
+// Mobile navigation
+const body = document.body;
+const navMenu = document.querySelector(".menu-content");
+const navOpenBtn = document.querySelector(".navOpen-btn");
+const navCloseBtn = document.querySelector(".navClose-btn");
 
-// Nav open close
-const body = document.querySelector('body'),
-      navMenu = body.querySelector('.menu-content'),
-      navOpenBtn = body.querySelector('.navOpen-btn'),
-      navCloseBtn = navMenu.querySelector('.navClose-btn');
+function closeNavigation() {
+  if (!navMenu) return;
+  navMenu.classList.remove("open");
+  body.style.overflowY = "";
+}
 
-if(navMenu && navOpenBtn){
-  navOpenBtn.addEventListener("click",() =>{
+if (navMenu && navOpenBtn) {
+  navOpenBtn.addEventListener("click", () => {
     navMenu.classList.add("open");
     body.style.overflowY = "hidden";
-  })
+  });
 }
 
-if(navMenu && navCloseBtn){
-  navCloseBtn.addEventListener("click", () =>{
-    navMenu.classList.remove("open");
-    body.style.overflowY = "scroll";
-  })
+if (navMenu && navCloseBtn) {
+  navCloseBtn.addEventListener("click", closeNavigation);
 }
 
-// Change header bg color
-window.addEventListener("scroll", () => {
+document.querySelectorAll(".menu-content .nav-link").forEach((link) => {
+  link.addEventListener("click", closeNavigation);
+});
+
+// Header appearance, active section link and scroll-to-top visibility
+const header = document.querySelector(".header");
+const scrollUpBtn = document.querySelector(".scrollUp-btn");
+const sections = document.querySelectorAll("section[id]");
+const navLinks = document.querySelectorAll(".menu-content a[href^='#']");
+
+function updateOnScroll() {
   const scrollY = window.pageYOffset;
 
-  if(scrollY > 5){
-    document.querySelector("header").classList.add("header-active");
-  }else{
-    document.querySelector("header").classList.remove("header-active");
+  if (header) header.classList.toggle("header-active", scrollY > 5);
+  if (scrollUpBtn) {
+    scrollUpBtn.classList.toggle("scrollUpBtn-active", scrollY > 250);
   }
- 
-  // Scroll up button
-  const scrollUpBtn = document.querySelector('.scrollUp-btn');
 
-  if(scrollY > 250){
-    scrollUpBtn.classList.add("scrollUpBtn-active");
-  }else{
-    scrollUpBtn.classList.remove("scrollUpBtn-active");
-  }
-  
-  
-  // Nav link indicator
+  let currentSection = "";
+  sections.forEach((section) => {
+    if (scrollY >= section.offsetTop - 120) {
+      currentSection = section.id;
+    }
+  });
 
-  const sections = document.querySelectorAll('section[id]');
-  sections.forEach(section =>{
-    const sectionHeight = section.offsetHeight,
-          sectionTop = section.offsetTop - 100;
+  navLinks.forEach((link) => {
+    const isActive = link.getAttribute("href") === `#${currentSection}`;
+    link.classList.toggle("active-navlink", isActive);
+  });
+}
 
-          let navId = document.querySelector(`.menu-content a[href='#${section.id}']`);
-          if(scrollY > sectionTop && scrollY <=  sectionTop + sectionHeight){
-            navId.classList.add("active-navlink");           
-          }else{
-            navId.classList.remove("active-navlink");     
-          }
-          navId.addEventListener("click", () => {
-            navMenu.classList.remove("open");
-            body.style.overflowY = "scroll";
-          })
-  })
-})  
-  
+window.addEventListener("scroll", updateOnScroll, { passive: true });
+updateOnScroll();
 
-  // Scroll Reveal Animation
+// Scroll reveal animations (only when the library loaded successfully)
+if (typeof ScrollReveal === "function") {
   const sr = ScrollReveal({
-    origin: 'top',
-    distance: '60px',
-    duration: 2500,
-    delay: 400,
-  })
-  
-  sr.reveal(`.section-title, .section-subtitle, .section-description, .brand-image, .tesitmonial, .newsletter 
-.logo-content, .newsletter-inputBox, .newsletter-mediaIcon, .footer-content, .footer-links`, {interval:100,})
+    origin: "top",
+    distance: "60px",
+    duration: 1000,
+    delay: 150,
+    reset: false,
+  });
 
-sr.reveal(`.about-imageContent, .menu-items`, {origin: 'left'})
-sr.reveal(`.about-details, .time-table`, {origin: 'right'})
+  sr.reveal(
+    ".section-title, .section-subtitle, .section-description, .brand-image, .tesitmonial, .newsletter .logo-content, .newsletter-inputBox, .newsletter .media-icons, .footer-content, .footer-links",
+    { interval: 100 }
+  );
+  sr.reveal(".about-imageContent, .menu-items", { origin: "left" });
+  sr.reveal(".about-details, .time-table", { origin: "right" });
+}
