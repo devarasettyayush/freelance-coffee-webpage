@@ -24,12 +24,15 @@ const navCloseBtn = document.querySelector(".navClose-btn");
 function closeNavigation() {
   if (!navMenu) return;
   navMenu.classList.remove("open");
+  if (navOpenBtn) navOpenBtn.setAttribute("aria-expanded", "false");
   body.style.overflowY = "";
 }
 
 if (navMenu && navOpenBtn) {
+  navOpenBtn.setAttribute("aria-expanded", "false");
   navOpenBtn.addEventListener("click", () => {
     navMenu.classList.add("open");
+    navOpenBtn.setAttribute("aria-expanded", "true");
     body.style.overflowY = "hidden";
   });
 }
@@ -37,6 +40,13 @@ if (navMenu && navOpenBtn) {
 if (navMenu && navCloseBtn) {
   navCloseBtn.addEventListener("click", closeNavigation);
 }
+
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && navMenu?.classList.contains("open")) {
+    closeNavigation();
+    navOpenBtn?.focus();
+  }
+});
 
 document.querySelectorAll(".menu-content .nav-link").forEach((link) => {
   link.addEventListener("click", closeNavigation);
