@@ -932,3 +932,12 @@ img{
 
 }
 }
+.newsletter-notice{
+  max-width: 40rem;
+  padding: 1.4rem 2rem;
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  border-radius: 1rem;
+  text-align: center;
+  color: var(--text-color-light);
+  font-size: var(--small-font);
+}
