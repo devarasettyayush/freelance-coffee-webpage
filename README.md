@@ -1,35 +1,42 @@
 # Coffee Website
 
-A static coffee-shop landing page built with HTML, CSS and JavaScript.
+A responsive, front-end coffee shop landing page built with HTML, CSS and vanilla JavaScript. The project demonstrates page layout, navigation, image sliders, scroll animations and reusable visual sections.
 
-## Sections
+![Coffee Website preview](freelance%20coffe%20webpage/freelance%20coffe%20website/Coffe%20Website/Preview.png)
+
+## Features
 
 - Home hero section with an image slider
 - About section
-- Coffee menu and opening-hours layout
+- Coffee menu layout
 - Brand showcase
-- Customer review section
-- Newsletter-style signup area
-- Footer and navigation
+- Customer review slider
+- Newsletter-style signup section
+- Responsive navigation and page layout
+- Scroll-based reveal animations
 
-## Built with
+## Tech stack
 
 - HTML5
 - CSS3
 - JavaScript
-- Swiper.js for the image sliders
-- ScrollReveal.js for scroll animations
-- Boxicons for interface icons
+- [Swiper.js](https://swiperjs.com/)
+- [ScrollReveal](https://scrollrevealjs.org/)
+- [Boxicons](https://boxicons.com/)
 
 ## Run locally
 
-1. Clone this repository:
+1. Clone the repository:
+
    ```bash
    git clone https://github.com/devarasettyayush/freelance-coffee-webpage.git
    ```
-2. Open the project folder:
+
+2. Open this folder inside the cloned repository:
+
    `freelance coffe webpage/freelance coffe website/Coffe Website/`
-3. Open `index.html` in a web browser.
+
+3. Open `index.html` in a modern browser. You can also use the VS Code Live Server extension.
 
 No build step or package installation is required.
 
@@ -46,10 +53,10 @@ freelance coffe webpage/
         └── Preview.png
 ```
 
-## Notes
+## Current limitations
 
-This is a front-end demonstration. The newsletter form and other call-to-action buttons are visual elements; no backend subscription, ordering, or payment workflow is included.
+This is a front-end demonstration. The newsletter signup, ordering and payment actions are not connected to a backend. Menu details, business information and testimonials should be treated as sample website content, not verified details of a real operating café.
 
 ## Author
 
-Ayush Devarasetty — [GitHub](https://github.com/devarasettyayush)
+Ayush Devarasetty · [GitHub profile](https://github.com/devarasettyayush)
