@@ -53,9 +53,11 @@ freelance coffe webpage/
         └── Preview.png
 ```
 
-## Current limitations
+## Current limitations and demo content
 
-This is a front-end demonstration. The newsletter signup, ordering and payment actions are not connected to a backend. Menu details, business information and testimonials should be treated as sample website content, not verified details of a real operating café.
+This is a front-end demonstration. The newsletter signup, ordering and payment actions are not connected to a backend.
+
+The menu prices, opening hours, customer testimonial and café address are illustrative placeholders, not verified business information. Replace them with accurate details before presenting the site as a real café website. No personal phone number is included in the demo.
 
 ## Author
 
